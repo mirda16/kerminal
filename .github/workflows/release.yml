@@ -20,7 +20,7 @@ jobs:
           - platform: "macos-latest" # for Intel-based Macs.
             args: "--target x86_64-apple-darwin"
             target: "x86_64-apple-darwin"
-          - platform: "ubuntu-22.04"
+          - platform: "ubuntu-24.04"
             args: ""
             target: ""
           - platform: "windows-latest"
@@ -50,10 +50,10 @@ jobs:
           shared-key: ${{ matrix.platform }}-${{ matrix.args }}
 
       - name: Install dependencies (ubuntu only)
-        if: matrix.platform == 'ubuntu-22.04'
+        if: matrix.platform == 'ubuntu-24.04'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf zsync
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf zsync
 
       - name: Install frontend dependencies
         run: npm install --ignore-scripts
@@ -77,7 +77,7 @@ jobs:
       # Fix AppImage for Wayland compatibility by removing bundled EGL/OpenGL libraries
       # that conflict with system libraries and cause EGL_BAD_PARAMETER errors
       - name: Post-process AppImage for Wayland compatibility
-        if: matrix.platform == 'ubuntu-22.04'
+        if: matrix.platform == 'ubuntu-24.04'
         env:
           # Run appimagetool without FUSE
           APPIMAGE_EXTRACT_AND_RUN: 1
@@ -130,7 +130,7 @@ jobs:
           echo "AppImage post-processing complete: $APPIMAGE"
 
       - name: Upload fixed AppImage
-        if: matrix.platform == 'ubuntu-22.04'
+        if: matrix.platform == 'ubuntu-24.04'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
